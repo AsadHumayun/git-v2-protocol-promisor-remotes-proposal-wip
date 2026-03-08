@@ -35,14 +35,32 @@ Currently, there is behaviour which allows for something that is referred to as 
 partial clone [1]
 
 As Junio C. Hamano <gitster@pobox.com> suggested, there are current known limitations
-to this protocol:
-(taken from [2])
+to this protocol: (taken from [2] (same document as [1] but points to a different section))
 
 
 ...and thus, possible extensions and improvements that could be made to the Git v2
 protocol... ("future work" from the same document):
 
-(highly summarised): =>
+(highly summarised):
+
+- Improve the way to specify the order in which promisor remotes are tried
+		Observations:
+		  - This should be configurable per remote and per operation (push & fetch)
+- Allow pushing to promisor remotes
+		- Starting point ideas:
+			- What is currently preventing Git from pushing to promisor remotes?
+			- What to do we if we are pushing obejcts that are not actually part of the 
+				remote that we are pushing to? I suppose in this scenario, we 'backfill'
+				these missing objects.
+				  - Is this already supported in the Git protocol? What happens if we 
+						attempt to push to a remote that does not have all these objects?
+						Does Git consider the files on the remote as corruupt and backfill
+						as required?
+
+- Allow non-pathname-based filters to make use of packfile bitmaps (when present).
+	This was just an omission during the initial implementation.
+
+
 
 Future Work
 Improve the way to specify the order in which promisor remotes are tried.
@@ -57,8 +75,6 @@ Allow pushing to promisor remotes.
 The user might want to work in a triangular work flow with multiple promisor
 remotes that each have an incomplete view of the repository.
 
-Allow non-pathname-based filters to make use of packfile bitmaps (when present).
-This was just an omission during the initial implementation.
 
 Investigate use of a long-running process to dynamically fetch a series of
 objects, such as proposed in [5,6] to reduce process startup and overhead costs.
